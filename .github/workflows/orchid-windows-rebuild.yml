@@ -1,0 +1,337 @@
+name: Orchid 0.14.3 Windows rebuild
+'on': workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: orchid-0-14-3-windows-rebuild
+  cancel-in-progress: false
+env:
+  SOURCE_REF: 740d237ae9ab0fbb2a20bd28234f9d7d7b66e7c0
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    if: github.repository == 'ishtiaq156/Orchid'
+    runs-on: windows-2022
+    timeout-minutes: 120
+    env:
+      BUILD_TAG: v0.14.3
+      ASSET_NAME: orchid-v0.14.3-rebuild-${{ matrix.platform }}
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 3000M
+      CCACHE_COMPILERCHECK: content
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      SCCACHE_DIR: ${{ github.workspace }}/.sccache
+      SCCACHE_CACHE_SIZE: 3G
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x86_64
+          - platform: windows-x86_64-pgo
+            pgo: true
+            mingw: true
+    steps:
+      - name: Check out exact upstream source
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.SOURCE_REF }}
+          persist-credentials: false
+      - name: Confirm source commit
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_REF"
+
+      - name: Check PGO profile
+        if: matrix.pgo
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s orchid.profdata
+
+      - name: Set up MSVC
+        if: matrix.platform == 'windows-x86_64'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Qt on Windows
+        if: matrix.platform == 'windows-x86_64'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Install sccache on Windows
+        if: matrix.platform == 'windows-x86_64'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'sccache.zip'
+          Invoke-WebRequest -MaximumRetryCount 5 -RetryIntervalSec 10 -OutFile $zip https://github.com/mozilla/sccache/releases/download/v0.19.0/sccache-v0.19.0-x86_64-pc-windows-msvc.zip
+          Expand-Archive $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'sccache')
+          $bin = (Get-ChildItem -Recurse -Filter sccache.exe (Join-Path $env:RUNNER_TEMP 'sccache')).DirectoryName
+          $bin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: Install Vulkan SDK on Windows
+        if: matrix.platform == 'windows-x86_64'
+        shell: pwsh
+        run: ./tools/windows/install-vulkan-sdk.ps1
+
+      - name: Verify Vulkan tools on Windows
+        if: matrix.platform == 'windows-x86_64'
+        shell: pwsh
+        run: glslangValidator --version
+
+      - name: Set up MSYS2
+        id: msys2
+        if: matrix.mingw
+        continue-on-error: true
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          cache: true
+          install: >-
+            git make autoconf libtool automake-wrapper patch jq pactoys ninja
+          pacboy: >-
+            toolchain:p clang:p lld:p cmake:p python-pip:p
+            qt6-base:p qt6-tools:p qt6-svg:p
+            openssl:p boost:p fmt:p lz4:p nlohmann-json:p zlib:p zstd:p libiconv:p
+            ffmpeg:p pkgconf:p
+            vulkan-memory-allocator:p vulkan-devel:p glslang:p enet:p opus:p
+            libusb:p unordered_dense:p jbigkit:p xz:p libdeflate:p bzip2:p
+            lerc:p graphite2:p libwebp:p libtiff:p brotli:p ccache:p
+
+      - name: Set up MSYS2 (retry)
+        if: matrix.mingw && steps.msys2.outcome == 'failure'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          cache: true
+          install: >-
+            git make autoconf libtool automake-wrapper patch jq pactoys ninja
+          pacboy: >-
+            toolchain:p clang:p lld:p cmake:p python-pip:p
+            qt6-base:p qt6-tools:p qt6-svg:p
+            openssl:p boost:p fmt:p lz4:p nlohmann-json:p zlib:p zstd:p libiconv:p
+            ffmpeg:p pkgconf:p
+            vulkan-memory-allocator:p vulkan-devel:p glslang:p enet:p opus:p
+            libusb:p unordered_dense:p jbigkit:p xz:p libdeflate:p bzip2:p
+            lerc:p graphite2:p libwebp:p libtiff:p brotli:p ccache:p
+
+      - name: Cache CPM downloads
+        uses: actions/cache@v5
+        with:
+          path: .cache/cpm
+          key: cpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('cpmfile.json', 'CMakeLists.txt', 'src/**/CMakeLists.txt') }}
+          restore-keys: |
+            cpm-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Cache compiler objects
+        uses: actions/cache@v5
+        with:
+          path: |
+            .ccache
+            .sccache
+          key: objects-${{ matrix.platform }}-sha-${{ github.sha }}
+          restore-keys: |
+            objects-${{ matrix.platform }}-sha-
+
+      - name: Configure Windows
+        if: matrix.platform == 'windows-x86_64'
+        shell: bash
+        run: >-
+          cmake -S . -B build/release -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DBUILD_TESTING=OFF
+          -DYUZU_TESTS=OFF
+          -DYUZU_CMD=ON
+          -DYUZU_ROOM=OFF
+          -DYUZU_ROOM_STANDALONE=OFF
+          -DYUZU_USE_BUNDLED_QT=OFF
+          -DYUZU_USE_BUNDLED_SDL3=ON
+          -DENABLE_UPDATE_CHECKER=OFF
+          "-DORCHID_UPDATE_REPO=$GITHUB_REPOSITORY"
+          "-DORCHID_BUILD_TAG=$BUILD_TAG"
+          "-DORCHID_BUILD_PLATFORM=${{ matrix.platform }}"
+          -DCMAKE_C_COMPILER_LAUNCHER=sccache
+          -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+
+      - name: Configure MinGW PGO
+        if: matrix.mingw
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          profile="-fprofile-use=$(cygpath -m "$PWD/orchid.profdata") -Wno-backend-plugin \
+            -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date \
+            -mllvm -static-func-strip-dirname-prefix=1000"
+          cmake -S . -B build/release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_TESTING=OFF \
+            -DYUZU_TESTS=OFF \
+            -DYUZU_CMD=ON \
+            -DYUZU_ROOM=OFF \
+            -DYUZU_ROOM_STANDALONE=OFF \
+            -DYUZU_USE_BUNDLED_QT=OFF \
+            -DYUZU_USE_BUNDLED_SDL3=ON \
+            -DYUZU_USE_BUNDLED_FFMPEG=OFF \
+            -DVulkanHeaders_FORCE_BUNDLED=ON \
+            -DVulkanUtilityLibraries_FORCE_BUNDLED=ON \
+            -DENABLE_UPDATE_CHECKER=OFF \
+            "-DORCHID_UPDATE_REPO=$GITHUB_REPOSITORY" \
+            "-DORCHID_BUILD_TAG=$BUILD_TAG" \
+            "-DORCHID_BUILD_PLATFORM=${{ matrix.platform }}" \
+            -DUSE_CCACHE=ON \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+            "-DCMAKE_C_FLAGS=$profile" \
+            "-DCMAKE_CXX_FLAGS=$profile"
+
+      - name: Verify MinGW AV1 decoder
+        if: matrix.mingw
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          probe_dir="$(cygpath -u "$RUNNER_TEMP")/orchid-ffmpeg-probe"
+          mkdir -p "$probe_dir"
+          clang tools/ci/ffmpeg_av1_probe.c -o "$probe_dir/ffmpeg-av1-probe.exe" \
+            $(pkg-config --cflags --libs libavcodec libavutil)
+          "$probe_dir/ffmpeg-av1-probe.exe"
+
+      - name: Build
+        if: ${{ ! matrix.mingw && runner.os != 'macOS' }}
+        shell: bash
+        run: |
+          if command -v ccache > /dev/null; then ccache --zero-stats; else sccache --zero-stats; fi
+          SECONDS=0
+          cmake --build build/release --target yuzu yuzu-cmd --parallel -- -k 0
+          echo "Build (${{ matrix.platform }}): ${SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          if command -v ccache > /dev/null; then ccache --show-stats; else sccache --show-stats; fi | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build MinGW PGO
+        if: matrix.mingw
+        shell: msys2 {0}
+        run: |
+          ccache --zero-stats
+          SECONDS=0
+          cmake --build build/release --target yuzu yuzu-cmd --parallel
+          echo "Build (${{ matrix.platform }}): ${SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          ccache --show-stats | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage third-party license notices
+        if: runner.os != 'macOS'
+        shell: bash
+        run: |
+          mkdir -p build/release/bin/licenses
+          cp -R dist/licenses/. build/release/bin/licenses/
+          cp LICENSE.txt build/release/bin/licenses/ffmpeg/COPYING.GPLv3
+
+      - name: Package Windows binary
+        if: matrix.platform == 'windows-x86_64'
+        shell: pwsh
+        run: |
+          foreach ($exe in 'orchid.exe', 'eden-cli.exe') {
+            if (-not (Test-Path "build/release/bin/$exe")) {
+              throw "build/release/bin/$exe was not produced"
+            }
+          }
+          windeployqt --release --no-translations build/release/bin/orchid.exe
+
+      - name: Package MinGW binary
+        if: matrix.mingw
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          export PATH="/ucrt64/bin:$PATH"
+          cd build/release/bin
+          test -f orchid.exe
+          test -f eden-cli.exe
+          windeployqt6 --no-translations --no-compiler-runtime --no-opengl-sw \
+            --no-system-dxc-compiler --no-system-d3d-compiler orchid.exe
+          deps() {
+            objdump -p "$1" | awk '/DLL Name:/ {print $3}' | while read -r dll; do
+              [ -z "$dll" ] && continue
+              source=$(command -v "$dll" 2>/dev/null || true)
+              [ -z "$source" ] && continue
+              # The system DLLs ship with Windows, so they never need bundling.
+              case "$source" in
+                *System32* | *SysWOW64*) continue ;;
+              esac
+              if [ ! -f "$dll" ]; then
+                cp "$source" "$dll"
+                deps "$source"
+              fi
+            done
+          }
+          for exe in orchid.exe eden-cli.exe; do
+            deps "$exe"
+          done
+          find . -name '*.dll' | while read -r dll; do
+            deps "$dll"
+          done
+
+      - name: Verify the packaged Windows CLI without toolchain DLL paths
+        shell: pwsh
+        run: |
+          Push-Location build/release/bin
+          try {
+            $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
+            if (-not (Test-Path 'platforms/qwindows.dll')) { throw 'Qt Windows plugin missing' }
+            if (-not (Test-Path 'licenses')) { throw 'License notices missing' }
+            $p = Start-Process -FilePath (Join-Path (Get-Location) 'eden-cli.exe') -ArgumentList '--version' -NoNewWindow -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Packaged CLI exited $($p.ExitCode)" }
+          } finally { Pop-Location }
+
+      - name: Upload portable Windows files
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ASSET_NAME }}
+          path: build/release/bin/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish verified rebuilds
+    needs: build
+    if: github.repository == 'ishtiaq156/Orchid'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows build outputs
+        uses: actions/download-artifact@v7
+        with:
+          pattern: orchid-v0.14.3-rebuild-windows-*
+          path: artifacts
+      - name: Package and publish a labeled prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir dist
+          for variant in windows-x86_64 windows-x86_64-pgo; do
+            name="orchid-v0.14.3-rebuild-$variant"
+            test -s "artifacts/$name/orchid.exe"
+            test -s "artifacts/$name/eden-cli.exe"
+            (cd "artifacts/$name" && zip -qr "$GITHUB_WORKSPACE/dist/$name.zip" .)
+            unzip -tq "dist/$name.zip"
+          done
+          (cd dist && sha256sum ./*.zip > SHA256SUMS.txt)
+          cat > notes.md <<'EOF'
+          Unofficial Windows x86-64 rebuild of MythosOfs' Orchid 0.14.3. This is not an original release ZIP and the checksums differ. Orchid and its upstream contributors retain credit. GPL and third-party notices are included.
+
+          - Upstream source: [Orchid commit `740d237`](https://github.com/ishtiaq156/Orchid/tree/740d237ae9ab0fbb2a20bd28234f9d7d7b66e7c0)
+          - [Build recipe and verification](https://github.com/ishtiaq156/Orchid/blob/windows-0.14.3-rebuild/.github/workflows/orchid-windows-rebuild.yml)
+          - Both packages passed a Windows CLI startup/version check and ZIP validation. GUI or game compatibility was not tested.
+          - Extract the whole ZIP and run orchid.exe. The PGO build is portable; the standard build may need the Microsoft Visual C++ x64 runtime.
+          - Kirby Air Riders was flagged upstream for possible GPU hangs in races.
+          EOF
+          gh release create v0.14.3-windows-rebuild --repo "$GITHUB_REPOSITORY" \
+            --target "$SOURCE_REF" --prerelease --title "Orchid 0.14.3 for Windows (unofficial rebuild)" \
+            --notes-file notes.md dist/*.zip dist/SHA256SUMS.txt
