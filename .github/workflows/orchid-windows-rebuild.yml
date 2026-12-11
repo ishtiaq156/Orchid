@@ -1,5 +1,9 @@
 name: Orchid 0.14.3 Windows rebuild
-'on': workflow_dispatch
+'on':
+  workflow_dispatch:
+  push:
+    branches: [windows-0.14.3-rebuild]
+    paths: ['.github/workflows/orchid-windows-rebuild.yml']
 permissions:
   contents: read
 concurrency:
