@@ -11,6 +11,11 @@ on:
         description: Publish the binaries as a GitHub release
         type: boolean
         default: true
+      release_version:
+        description: Exact stable version without the v prefix (blank selects the next patch)
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -55,6 +60,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.number }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
+          PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           read -r base < .github/version
@@ -67,12 +75,30 @@ jobs:
             echo "tag=v$minor.0$suffix-pr$PR_NUMBER" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [[ "$PUBLISH_RELEASE" == "true" && "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            # The release API may require Workflows:write if its target differs in workflow files;
+            # the Actions GITHUB_TOKEN cannot be granted that scope.
+            echo "::error::Published releases must be run from the default branch ($DEFAULT_BRANCH)"
+            exit 1
+          fi
           channel=${suffix#-}
           tags=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
           # Newest release of this channel, for the changelog; then the highest patch of this minor.
           previous=$(grep -m1 -E "^v[0-9]+\.[0-9]+\.[0-9]+$suffix\$" <<< "$tags" || true)
-          last=$(sed -nE "s/^v${minor//./\\.}\.([0-9]+)$suffix\$/\1/p" <<< "$tags" | sort -n | tail -n 1)
-          tag="v$minor.$(( ${last:--1} + 1 ))$suffix"
+          if [[ -n "$RELEASE_VERSION" ]]; then
+            if [[ "$channel" != stable || ! "$RELEASE_VERSION" =~ ^0\.[0-9]+\.[0-9]+$ || "$RELEASE_VERSION" != "$minor".* ]]; then
+              echo "::error::release_version must be a stable version in the $minor line, without a leading v"
+              exit 1
+            fi
+            tag="v$RELEASE_VERSION"
+            if grep -Fxq "$tag" <<< "$tags"; then
+              echo "::error::Release $tag already exists"
+              exit 1
+            fi
+          else
+            last=$(sed -nE "s/^v${minor//./\\.}\.([0-9]+)$suffix\$/\1/p" <<< "$tags" | sort -n | tail -n 1)
+            tag="v$minor.$(( ${last:--1} + 1 ))$suffix"
+          fi
           echo "channel=${channel:-stable}" >> "$GITHUB_OUTPUT"
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -772,6 +798,16 @@ jobs:
             fi
           done
 
+      # Keep the assembled release files downloadable from the run if GitHub rejects publication.
+      - name: Archive release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: orchid-${{ needs.name.outputs.tag }}-release-assets
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
       # The notes list the commits since the channel's previous release; the app shows users the
       # commits since their own build.
       - name: Create release
@@ -780,6 +816,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHANNEL: ${{ needs.name.outputs.channel }}
           BUILD_TAG: ${{ needs.name.outputs.tag }}
+          VERSION_OVERRIDE: ${{ inputs.release_version }}
           previous: ${{ needs.name.outputs.previous }}
         run: |
           set -euo pipefail
@@ -789,15 +826,17 @@ jobs:
           channel_notes="source/.github/release-notes/$CHANNEL.md"
           title="${BUILD_TAG#v}"
           title="${title/-/ }"
-          # Stable builds are regular releases, so GitHub marks the newest one Latest.
-          prerelease=--prerelease
-          [ "$CHANNEL" = stable ] && prerelease=
+          # Stable builds are explicitly marked Latest; other channels are prereleases.
+          release_flags=(--prerelease)
+          if [ "$CHANNEL" = stable ]; then release_flags=(--latest); fi
           {
-            if [ -f "$channel_notes" ]; then
+            if [ -f "$channel_notes" ] && [ -z "$VERSION_OVERRIDE" ]; then
               cat "$channel_notes"
               echo
               echo "---"
               echo
+            elif [ -f "$channel_notes" ]; then
+              echo "::notice::Skipping channel notes for explicit version $BUILD_TAG"
             fi
             if [ -n "$previous" ]; then
               echo "## Changes since $previous"
@@ -821,7 +860,7 @@ jobs:
           gh release create "$BUILD_TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            $prerelease \
+            "${release_flags[@]}" \
             --title "$title" \
             --notes-file notes.md
 
