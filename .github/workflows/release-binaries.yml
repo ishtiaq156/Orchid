@@ -82,6 +82,7 @@ jobs:
             exit 1
           fi
           channel=${suffix#-}
+          channel=${channel:-stable}
           tags=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
           # Newest release of this channel, for the changelog; then the highest patch of this minor.
           previous=$(grep -m1 -E "^v[0-9]+\.[0-9]+\.[0-9]+$suffix\$" <<< "$tags" || true)
@@ -99,7 +100,7 @@ jobs:
             last=$(sed -nE "s/^v${minor//./\\.}\.([0-9]+)$suffix\$/\1/p" <<< "$tags" | sort -n | tail -n 1)
             tag="v$minor.$(( ${last:--1} + 1 ))$suffix"
           fi
-          echo "channel=${channel:-stable}" >> "$GITHUB_OUTPUT"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "Build $tag, previous release of the channel: ${previous:-none}"
