@@ -53,7 +53,7 @@ First, you must [install some dependencies](Deps.md).
 Next, you will want to clone Orchid via the terminal:
 
 ```sh
-git clone https://github.com/MythosOfs/Orchid.git
+git clone https://github.com/ishtiaq156/Orchid.git
 cd Orchid
 ```
 

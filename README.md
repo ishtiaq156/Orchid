@@ -63,13 +63,13 @@ for the currently reported results and their test conditions.
 
 ## Community discussions
 
-Use [Ideas](https://github.com/MythosOfs/Orchid/discussions/categories/ideas) for feature suggestions,
-[Game requests](https://github.com/MythosOfs/Orchid/discussions/categories/game-requests) for game
-support requests, and [Q&A](https://github.com/MythosOfs/Orchid/discussions/categories/q-a) for help.
+Use [Ideas](https://github.com/ishtiaq156/Orchid/discussions/categories/ideas) for feature suggestions,
+[Game requests](https://github.com/ishtiaq156/Orchid/discussions/categories/game-requests) for game
+support requests, and [Q&A](https://github.com/ishtiaq156/Orchid/discussions/categories/q-a) for help.
 Upvote an existing discussion to show support and save comments for new information.
 
-The maintainer (@MythosOfs) decides which proposals go on the roadmap or become tracked issues.
-Switch 2 exclusives get priority. Report reproducible bugs in [Issues](https://github.com/MythosOfs/Orchid/issues).
+The maintainer (@ishtiaq156) decides which proposals go on the roadmap or become tracked issues.
+Switch 2 exclusives get priority. Report reproducible bugs in [Issues](https://github.com/ishtiaq156/Orchid/issues).
 
 ## Branches and builds
 
@@ -152,7 +152,7 @@ Community-reported playthrough highlights on current releases.
 
 ## Download
 
-Releases are on the [releases page](https://github.com/MythosOfs/Orchid/releases). Each one has:
+Releases are on the [releases page](https://github.com/ishtiaq156/Orchid/releases). Each one has:
 
 | File | For |
 |---|---|
@@ -184,7 +184,7 @@ Ubuntu 26.04, Debian 13 and other distributions: see [docs/Deps.md](docs/Deps.md
 Clone `main`, configure and build:
 
 ```sh
-git clone https://github.com/MythosOfs/Orchid.git
+git clone https://github.com/ishtiaq156/Orchid.git
 cd Orchid
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DYUZU_TESTS=OFF \
   -DVulkanHeaders_FORCE_BUNDLED=ON -DVulkanUtilityLibraries_FORCE_BUNDLED=ON

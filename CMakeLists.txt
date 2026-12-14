@@ -73,7 +73,7 @@ endif()
 # qt stuff
 option(ENABLE_QT "Enable the Qt frontend" ON)
 option(ENABLE_UPDATE_CHECKER "Enable update checker (for Qt)" OFF)
-set(ORCHID_UPDATE_REPO "MythosOfs/Orchid" CACHE STRING "GitHub repository (owner/name) whose releases the update checker and news feed read")
+set(ORCHID_UPDATE_REPO "ishtiaq156/Orchid" CACHE STRING "GitHub repository (owner/name) whose releases and issue tracker Orchid uses")
 set(ORCHID_BUILD_TAG "" CACHE STRING "Release tag CI publishes this build under, <channel>-build-<number>. Empty for local builds, which never report updates")
 set(ORCHID_BUILD_PLATFORM "" CACHE STRING "Platform suffix of this build's release file, such as linux-x86_64-pgo, so the updater downloads the same variant")
 cmake_dependent_option(YUZU_USE_QT_MULTIMEDIA "Use QtMultimedia for Camera"  OFF "NOT YUZU_USE_BUNDLED_QT" OFF)

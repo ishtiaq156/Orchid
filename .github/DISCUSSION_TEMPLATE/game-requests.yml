@@ -36,4 +36,4 @@ body:
     id: log-screenshot
     attributes:
       label: Issue details, log, or screenshot
-      description: If you selected Other issue, briefly describe what happened, such as an audio or performance problem. Attach a screenshot or a log if available. See [how to find Orchid logs](https://github.com/MythosOfs/Orchid/blob/main/docs/user/HowToAccessLogs.md).
+      description: If you selected Other issue, briefly describe what happened, such as an audio or performance problem. Attach a screenshot or a log if available. See [how to find Orchid logs](https://github.com/ishtiaq156/Orchid/blob/main/docs/user/HowToAccessLogs.md).

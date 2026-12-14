@@ -3,9 +3,11 @@
 Other Eglantine forks fix things Orchid lacks. After every release, the next one starts with
 their fixes.
 
-1. The release workflow's last job runs `tools/fork-scan.sh` and opens a `fork-scan` issue,
-   "Fork scan after v0.x.y". It lists, per fork, the commits made since the previous release
-   that `main` does not have and does not cite yet. Run it by hand the same way:
+1. The release workflow's last job runs `tools/fork-scan.sh` and opens or refreshes a `fork-scan`
+   issue, "Fork scan after v0.x.y", when it finds unreviewed commits. Empty scans do not open an
+   issue, and rerunning the same release refreshes its existing issue. It lists, per fork, commits
+   made since the previous release that `main` does not have and does not cite yet. Run it by hand
+   the same way:
    `tools/fork-scan.sh --since 2026-11-01 > scan.md`.
 2. Look at each commit. Port a fix that holds up (correct, general, not already done another way
    in `main`) as its own commit: `<subsystem>: <summary>`, then what was wrong and what changes,

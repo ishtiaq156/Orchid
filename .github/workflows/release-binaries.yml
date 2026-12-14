@@ -879,15 +879,32 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Open the fork scan issue
+      - name: Open or refresh the fork scan issue
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=$(git tag --merged HEAD --sort=-creatordate --list 'v*' | head -1)
+          title="Fork scan after $tag"
           tools/fork-scan.sh > scan.md
+          if ! grep -qE '^- \[`' scan.md; then
+            echo "::notice::No unreviewed fork commits found after $tag; no issue opened."
+            exit 0
+          fi
           # Issue bodies hold 65536 characters.
           head -c 60000 scan.md > body.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "Fork scan after $tag" \
-            --label fork-scan --body-file body.md
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 1000 \
+            --json number,title,state | jq -r --arg title "$title" \
+              '[.[] | select(.title == $title) | [.number, .state] | @tsv] | first // empty')
+          if [[ -n "$existing" ]]; then
+            IFS=$'\t' read -r number state <<< "$existing"
+            if [[ "$state" == "CLOSED" ]]; then
+              gh issue reopen "$number" --repo "$GITHUB_REPOSITORY"
+            fi
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+            echo "::notice::Refreshed fork scan issue #$number for $tag."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --label fork-scan --body-file body.md
+          fi

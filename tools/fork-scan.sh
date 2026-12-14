@@ -27,7 +27,7 @@ ROOTS=(
     "sylvieistaken/selevet-eglantine"
     "Apollo422/PokeDinner"
 )
-SELF="MythosOfs/Orchid"
+SELF="ishtiaq156/Orchid"
 
 since=""
 base="HEAD"

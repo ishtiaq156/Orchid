@@ -5,7 +5,7 @@ pkgver=0.r0.g0000000
 pkgrel=1
 pkgdesc='Nintendo Switch emulator (development branch)'
 arch=('x86_64')
-url='https://github.com/MythosOfs/Orchid'
+url='https://github.com/ishtiaq156/Orchid'
 license=('GPL-3.0-or-later')
 depends=(
   'enet'
@@ -41,7 +41,7 @@ optdepends=(
 )
 provides=('orchid')
 conflicts=('orchid')
-source=("orchid::git+https://github.com/MythosOfs/Orchid.git#branch=main")
+source=("orchid::git+https://github.com/ishtiaq156/Orchid.git#branch=main")
 sha256sums=('SKIP')
 
 pkgver() {

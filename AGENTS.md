@@ -1,7 +1,7 @@
 # Repository instructions
 
 Applies to the main checkout, all its worktrees (also under `~/.t3/worktrees/` and
-`~/Documents/Codex/`) and other checkouts of MythosOfs/Orchid, for every agent and subagent
+`~/Documents/Codex/`) and other checkouts of ishtiaq156/Orchid, for every agent and subagent
 (including automatic issue, review/merge and fork-scan runs). Machine addresses live in the
 maintainer's private `~/AGENTS.md`, his own rules in `~/.claude/CLAUDE.md`, not here.
 
