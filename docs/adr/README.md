@@ -53,3 +53,15 @@ Decisions and facts the code cannot show. Code in `src/` carries no comments ([0
 | [0050](0050-nup-codec-3-zstd-chunked.md) | NUP codec 3: members above 64 KiB stored as independent zstd blocks behind a size table, read block by block, validated table, `--nup-chunked` and `--chunk-nup` |
 | [0051](0051-totk-ampere-lowering-gaps.md) | Tears of the Kingdom shaders the Ampere lowering rejected (register `SGXT`, `F2F` F32/F64, `DMUL`/`DADD`/`DFMA` forms, `SR_THREAD_KILL`, `TLD` AOFFI, `REDUX`/`RED` MIN.S32, immediate `UIMAD.WIDE.U32` of the cutscene video programs) |
 | [0052](0052-vulkan-pipeline-cache-files.md) | Vulkan pipeline cache files: no driver blob on NVIDIA, AMD proprietary and RADV (their disk caches replace it), used-pipeline list written on the serialization thread |
+| [0053](0053-h264-exp-golomb-full-range.md) | H.264 unsigned Exp-Golomb encoding for all 32-bit values, including UINT32_MAX |
+| [0054](0054-maxwell-u32-atomic-inc-dec.md) | Maxwell U32 ATOM and RED increment/decrement operations update memory |
+| [0055](0055-maxwell-shf64-wrap-mask.md) | Maxwell 64-bit SHF.W uses a 63 mask when wrapping shift counts |
+| [0056](0056-nca-nax-game-list-and-launch-filter.md) | Game lists show only bootable base-application NCA/NAX files; direct update and DLC launches are rejected |
+| [0057](0057-range-map-invalid-ranges.md) | RangeMap ignores empty and inverted map ranges |
+| [0058](0058-directory-not-empty-result.md) | Deleting a non-empty directory returns the filesystem DirectoryNotEmpty result |
+| [0059](0059-network-and-ssl-invalid-entry-guards.md) | Invalid network and certificate entries are skipped outside assertion macros |
+| [0060](0060-linux-x11-fullscreen-guard.md) | Linux X11 uses the fullscreen path that preserves the native window |
+| [0061](0061-maxwell-bitfield-bounds.md) | Maxwell BFE and BFI clamp fields to the bits available in a 32-bit word |
+| [0062](0062-spirv-msaa-and-workgroup-interface.md) | SPIR-V MSAA mip queries return one and pre-1.4 entry points omit workgroup variables |
+| [0063](0063-float-lowering-select-and-minmax.md) | Shader lowering maps F16/F64 selects and F64 min/max to supported operations |
+| [0064](0064-pipeline-cache-failed-save-preserves-live-cache.md) | A failed Vulkan pipeline-cache write leaves the previous cache intact |

@@ -37,14 +37,14 @@ public:
         return VectorVfsFile::Resize(new_size);
     }
 
-    std::size_t Write(const u8* data, std::size_t length, std::size_t offset) override {
+    std::size_t Write(const u8* buffer, std::size_t length, std::size_t offset) override {
         if (disk->writes_fail) {
             return 0;
         }
         if (offset + length > GetSize() && !Resize(offset + length)) {
             return 0;
         }
-        return VectorVfsFile::Write(data, length, offset);
+        return VectorVfsFile::Write(buffer, length, offset);
     }
 
 private:

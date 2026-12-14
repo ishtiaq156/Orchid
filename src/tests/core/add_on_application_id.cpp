@@ -53,3 +53,17 @@ TEST_CASE("Remove all DLC keeps to a program's own add-ons when it has some",
     CHECK(GetAddOnContent(0x04004D300C5AE001, installed) ==
           std::vector<u64>{0x04004D300C5AF001});
 }
+
+TEST_CASE("Application title IDs distinguish base programs from updates and add-ons",
+          "[file_sys][title_id]") {
+    constexpr u64 base = 0x0100ABCD00010000ULL;
+    CHECK(FileSys::IsBaseApplicationTitleID(base));
+    CHECK(FileSys::IsBaseApplicationTitleID(base + 1));
+    CHECK(FileSys::IsBaseApplicationTitleID(0x0400F2C0115B6001ULL));
+    CHECK_FALSE(FileSys::IsBaseApplicationTitleID(0));
+    CHECK_FALSE(FileSys::IsBaseApplicationTitleID(base | 0x800));
+    CHECK_FALSE(FileSys::IsBaseApplicationTitleID(base + 0x1001));
+    CHECK_FALSE(FileSys::IsBaseApplicationTitleID(0x0100000000000001ULL));
+    CHECK_FALSE(FileSys::IsBaseApplicationTitleID(0x0100000000001000ULL));
+    CHECK_FALSE(FileSys::IsBaseApplicationTitleID(0x0400000000001000ULL));
+}

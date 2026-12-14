@@ -3749,6 +3749,9 @@ void MainWindow::ToggleFullscreen() {
 // We're going to return the screen that the given window has the most pixels on
 static QScreen* GuessCurrentScreen(QWidget* window) {
     const QList<QScreen*> screens = QGuiApplication::screens();
+    if (screens.isEmpty()) {
+        return QGuiApplication::primaryScreen();
+    }
     return *std::max_element(
         screens.cbegin(), screens.cend(), [window](const QScreen* left, const QScreen* right) {
             const QSize left_size = left->geometry().intersected(window->geometry()).size();
@@ -3759,9 +3762,10 @@ static QScreen* GuessCurrentScreen(QWidget* window) {
 }
 
 bool MainWindow::UsingExclusiveFullscreen() {
+    const QString platform = QGuiApplication::platformName();
     return Settings::values.fullscreen_mode.GetValue() == Settings::FullscreenMode::Exclusive ||
-           QGuiApplication::platformName() == QStringLiteral("wayland") ||
-           QGuiApplication::platformName() == QStringLiteral("wayland-egl");
+           platform == QStringLiteral("wayland") || platform == QStringLiteral("wayland-egl") ||
+           platform == QStringLiteral("xcb");
 }
 
 void MainWindow::ShowFullscreen() {
@@ -3773,7 +3777,12 @@ void MainWindow::ShowFullscreen() {
         window->hide();
         window->setWindowState(window->windowState() & ~Qt::WindowMaximized);
         window->setWindowFlags(window->windowFlags() | Qt::FramelessWindowHint);
-        const auto screen_geometry = GuessCurrentScreen(window)->geometry();
+        QScreen* current_screen = GuessCurrentScreen(window);
+        if (current_screen == nullptr) {
+            window->showFullScreen();
+            return;
+        }
+        const auto screen_geometry = current_screen->geometry();
         window->setGeometry(screen_geometry.x(), screen_geometry.y(), screen_geometry.width(),
                             screen_geometry.height() + 1);
         window->raise();

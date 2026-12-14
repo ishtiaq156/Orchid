@@ -436,8 +436,10 @@ void GameListWorker::ScanFileSystem(ScanTarget target, const std::vector<std::fi
             return;
         }
 
-        if (target == ScanTarget::PopulateGameList &&
-            Loader::IsContainerType(file_type) &&
+        const bool bootable_container = Loader::IsContainerType(file_type) ||
+                                        file_type == Loader::FileType::NCA ||
+                                        file_type == Loader::FileType::NAX;
+        if (target == ScanTarget::PopulateGameList && bootable_container &&
             !Loader::IsBootableGameContainer(file, file_type)) {
             return;
         }
@@ -447,7 +449,10 @@ void GameListWorker::ScanFileSystem(ScanTarget target, const std::vector<std::fi
 
         if (target == ScanTarget::FillManualContentProvider) {
             if (file_type == Loader::FileType::NCA) {
-                provider->RegisterApplicationNca(*loader, file);
+                if (res2 == Loader::ResultStatus::Success &&
+                    FileSys::IsBaseApplicationTitleID(program_id)) {
+                    provider->RegisterApplicationNca(*loader, file);
+                }
             } else if (file_type == Loader::FileType::NX || file_type == Loader::FileType::NUP) {
                 if (file_type == Loader::FileType::NX) {
                     static_cast<Loader::AppLoader_NX&>(*loader).RegisterContent(*provider);

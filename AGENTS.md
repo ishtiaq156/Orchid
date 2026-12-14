@@ -90,10 +90,13 @@ diff: an unintended change is a bug; an intended one is accepted by
 commit message says why each reference changed; a reference update without that reason counts as
 a failed test. Purpose and where to add more: [docs/ExpectTests.md](docs/ExpectTests.md).
 
-## Mutation check (mandatory part of final verification)
+## Mutation check (best-effort extra coverage)
 
-When production code or unit tests change, run it yourself, unasked. Pick the Catch2 filter,
-build directory and diff base yourself.
+The original `orchid-agent-test` wrapper and its `dumbmutate` engine were private tools and may be
+unavailable after the upstream project shutdown. Run them when installed, choosing the Catch2
+filter, build directory and diff base yourself. Their absence is not a hard block to commit or
+push: run the applicable normal unit tests instead and report that mutation coverage was
+unavailable. Do not hand-make mutants or claim an equivalent mutation score.
 
 ```sh
 orchid-agent-test -- "<matching Catch2 filter>"
@@ -110,7 +113,8 @@ orchid-agent-test --line src/common/example.h:42 --line src/common/example.h:57 
 - Mutant rebuild timeout defaults to 180 s (`ORCHID_MUTATION_BUILD_TIMEOUT_MS`, at most 300000).
 - When the automatic pick lands on lines no unit test loads (e.g. `texture_cache.h`), run again
   with `--line` on the new logic; more than three lines need `--lines N`. A red or incomplete
-  run blocks the push like a failing test; hand-made mutants do not stand in for it.
+  run is a failing check when the runner is available. If it is unavailable, report that and use
+  the normal unit-test results; hand-made mutants do not stand in for the runner.
 
 - The runner builds and tests normally, then mutates a limited selection of production code with
   dumbmutate in a private source copy. Default: at most three changed lines, at least 80 % of

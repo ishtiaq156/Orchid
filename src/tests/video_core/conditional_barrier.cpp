@@ -1331,7 +1331,8 @@ TEST_CASE("Uniform barrier pass runs a strided loop after a partial return in st
     CHECK(Shader::Optimization::DivergentBarriers(f.program).empty());
     const Outcome outcome{Simulate(f.program)};
     CHECK(outcome.uniform);
-    CHECK(outcome.barriers == (bound > Invocations / 2 ? 8 : 4));
+    CHECK(outcome.barriers ==
+          (bound > Invocations / 2 ? size_t{8} : size_t{4}));
     CHECK(outcome.faults == std::vector<std::string>{});
     CHECK(outcome.storage == StridedLoopStorage(bound));
 }

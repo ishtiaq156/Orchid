@@ -59,8 +59,8 @@ public:
         return BuildQuery(in_ctor, started, finished, race);
     }
 
-    SlowQuery* Fetch(size_t id) {
-        return GetQuery(id);
+    SlowQuery* Fetch(size_t query_id) {
+        return GetQuery(query_id);
     }
 
     size_t WriteCounter(VAddr, bool, u32, std::optional<u32>) override {

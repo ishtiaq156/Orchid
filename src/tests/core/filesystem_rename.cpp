@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <system_error>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include "common/fs/path_util.h"
+#include "common/scope_exit.h"
 #include "core/core.h"
 #include "core/file_sys/errors.h"
 #include "core/file_sys/fssrv/fssrv_sf_path.h"
@@ -43,4 +46,30 @@ TEST_CASE("RenameFile reports a missing source in another directory", "[core][fi
     std::ifstream moved{path / "b" / "moved.bin", std::ios::binary};
     CHECK(std::string{std::istreambuf_iterator<char>{moved}, {}} == "orchid");
 #endif
+}
+
+TEST_CASE("DeleteDirectory reports a non-empty directory", "[core][filesystem_delete]") {
+    ScopedSystemTestContext context;
+    Core::System system;
+    const auto path = std::filesystem::temp_directory_path() /
+                      ("orchid-delete-test-" + std::to_string(
+                                                    std::chrono::steady_clock::now()
+                                                        .time_since_epoch()
+                                                        .count()));
+    REQUIRE(std::filesystem::create_directories(path / "nested"));
+    std::ofstream{path / "nested" / "entry.bin", std::ios::binary} << "orchid";
+    SCOPE_EXIT {
+        std::error_code error;
+        std::filesystem::remove_all(path, error);
+    };
+
+    FileSys::RealVfsFilesystem vfs;
+    const auto root =
+        vfs.OpenDirectory(Common::FS::PathToUTF8String(path), FileSys::OpenMode::ReadWrite);
+    REQUIRE(root != nullptr);
+    Service::FileSystem::IFileSystem filesystem{system, root, {}};
+
+    CHECK(filesystem.DeleteDirectory(FileSys::Sf::Path::Encode("/nested")) ==
+          FileSys::ResultDirectoryNotEmpty);
+    CHECK(std::filesystem::exists(path / "nested" / "entry.bin"));
 }

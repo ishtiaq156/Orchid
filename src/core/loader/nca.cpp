@@ -12,6 +12,7 @@
 #include "common/literals.h"
 #include "common/scope_exit.h"
 #include "core/core.h"
+#include "core/file_sys/common_funcs.h"
 #include "core/file_sys/content_archive.h"
 #include "core/file_sys/control_metadata.h"
 #include "core/file_sys/nca_metadata.h"
@@ -80,6 +81,12 @@ AppLoader_NCA::LoadResult AppLoader_NCA::Load(Kernel::KProcess& process, Core::S
     }
 
     if (nca->GetType() != FileSys::NCAContentType::Program) {
+        return {ResultStatus::ErrorNCANotProgram, {}};
+    }
+
+    const u64 title_id = nca->GetTitleId() & ~u64{0x800};
+    if (update_only_program_id == 0 && FileSys::IsApplicationTitleID(title_id) &&
+        !FileSys::IsBaseApplicationTitleID(title_id)) {
         return {ResultStatus::ErrorNCANotProgram, {}};
     }
 

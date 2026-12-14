@@ -11046,3 +11046,253 @@ ea7478f3c QuincyForbes/Lichii: covered: 05ca85f28 plus 128-byte alignment on App
 b3cb3e83a zejiran/Lichii: not for Orchid: shortens the guest core idle spin that cost 20 % of the guest cores in Mario Kart World (out of scope, GPU hang risk); __sched_yield is 0.15 % of the samples of a 25 s Wonder profile
 504be7df4a intellq/Lichii: not for Orchid: makes the Graphics settings page scrollable on Linux; Orchid's configuration dialog already shows a scroll bar (checked on the private display with the Configure dialog)
 7be2b8aaf4 intellq/Lichii: not for Orchid: wraps the other configuration pages in the same scroll area as 504be7df4a, which Orchid does not need
+
+# Fork scan issue #1 against f05756b9b9: selected ports are recorded in ADRs 0053-0064 and will cite their sources in the commit message; remaining entries were deferred for the reasons below.
+42783bc7d zortos293/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+4c0e80cc9 zortos293/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+4942c2448 zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+4c5493653 zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+02b5371fd zortos293/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+b4236598a zortos293/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+12753ff76 zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+a6a59481e zortos293/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+c6623b56c zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+045171e86 zortos293/Eglantine: deferred: Switch 2 GSV/H.264 framing path, separate from the legacy Jamboree NVDEC/VIC path
+13bd3413c zortos293/Eglantine: deferred: Orchid already layers sibling NUP RomFS; the accompanying MP4/GSV decoder work is Switch 2-specific
+271e852e6 zortos293/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+cccd56748 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+cf37089d7 zortos293/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+249c7ae77 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+b0f1f6eb2 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+3a5f60254 zortos293/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+c2458e9ea zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+cdbfe85c7 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+70b294b3e zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+f2bd3813b zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+28b573fa7 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+b441f4a6b zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+da098f6bc zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+2596e97ed zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+49e4286e0 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+9e41df220 zortos293/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+f55e60189 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+1683d2a88 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+26922a1ae zortos293/Eglantine: not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+cd4b334d3 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+ff8eab271 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+3a1596ae7 zortos293/Eglantine: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+cf73fa176 zortos293/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+db39f5bbf zortos293/Eglantine: not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+b9315bb72 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+26a70b257 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+77133445d zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+ce537239d zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+0b02fec82 zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+e08c0b312 zortos293/Eglantine: deferred: split-thread drain performance optimization has no Orchid profile showing this path is a bottleneck
+841742ae6 zortos293/Eglantine: not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+5860d2823 zortos293/Eglantine: not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+fa4e98331 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+043061d97 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+d49bff104 zortos293/Eglantine: deferred: input or HID behavior needs a focused device/applet regression
+617b3864a zortos293/Eglantine: not applicable: Orchid has no CloseCachedReferenceLocked method; its VFS cache and file-reference lifetime differ
+84203a8b9 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+311b65e27 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+ce09a8c43 zortos293/Eglantine: not for Orchid: product feature or policy change outside this correctness pass
+bc85f0b28 zortos293/Eglantine: covered by the local Maxwell bitfield IR evaluator, which implements the required unsigned compare and subtraction
+834280b1b zortos293/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+71305b086 zortos293/Eglantine: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+5a410d3c8 zortos293/Eglantine: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+faafd6d70 zortos293/Eglantine: deferred: GPUBack vertex-repack lending path depends on different GPU ownership and needs a focused race review
+c8aa9e0a8 zortos293/Eglantine: covered: Orchid re-arms read traps when rasterizer cache state changes through its own transition path
+42c222fd8 Djihads80/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+469f428aa Djihads80/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+3e2f4bdae Djihads80/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+0872b75bb Djihads80/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+0f03bb82f Djihads80/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+d8fce9218 Djihads80/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+335ce79ee Djihads80/Eglantine: not for Orchid: fork-specific branding, release, or build policy
+e78eb3cb5 Djihads80/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+7f0c98bfc Djihads80/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+3c7cf4267 Djihads80/Eglantine: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+a12a603df Djihads80/Eglantine: deferred: NUP/MP4 work is title-specific; Orchid already layers sibling RomFS and Jamboree debugging is paused
+157492da8 Djihads80/Eglantine: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+5a15a708a Djihads80/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+a54492485 Djihads80/Eglantine: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+56dd24d6d ForgottenNomad31/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+864709af4 ForgottenNomad31/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+ced2045fa ForgottenNomad31/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+d2ef0db48 ForgottenNomad31/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+dd9a42438 ForgottenNomad31/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+de109fc88 ForgottenNomad31/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+9c76bec5e dimodif/Lichii: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+0644ba600 KRISHBHADWAL/Sonic_Switch_2_Windows: not for Orchid: fork-specific branding, release, or build policy
+0f65b5799 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+16bde9ca4 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+1ed3be7b7 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: experimental non-Vulkan backend is outside Orchid's Vulkan baseline
+2b67c0069 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+31da66d14 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: experimental non-Vulkan backend is outside Orchid's Vulkan baseline
+360785d55 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+38a0dca0a KRISHBHADWAL/Sonic_Switch_2_Windows: not for Orchid: fork-specific branding, release, or build policy
+3d32d13f8 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+3da830138 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+3e474d1fd KRISHBHADWAL/Sonic_Switch_2_Windows: not for Orchid: fork-specific branding, release, or build policy
+495470923 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+4b5f5312d KRISHBHADWAL/Sonic_Switch_2_Windows: not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+5baa246e5 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+5f240f467 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+600c9996d KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+6043e9ac4 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+63c1a6eae KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: experimental non-Vulkan backend is outside Orchid's Vulkan baseline
+63cffbf2d KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+69dafdd8d KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+80092af0f KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+80322ca7a KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+80ae74ec6 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+964052fc2 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: experimental non-Vulkan backend is outside Orchid's Vulkan baseline
+98406e030 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+a2bb0795f KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+a36e0f5dc KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+a5196b359 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+a7452140a KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+ac5207c81 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+b45588a15 KRISHBHADWAL/Sonic_Switch_2_Windows: not for Orchid: fork-specific branding, release, or build policy
+b605e9b09 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+b6cdcfc14 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+c5da74c24 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+cd3eb9815 KRISHBHADWAL/Sonic_Switch_2_Windows: not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+d7c83adb9 KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+d7e84a18f KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+f39f47dae KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+f4bc48dbd KRISHBHADWAL/Sonic_Switch_2_Windows: deferred: experimental non-Vulkan backend is outside Orchid's Vulkan baseline
+47ad7fab9 recidivism1233-droid/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+70cb9cd26 recidivism1233-droid/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+760995059 recidivism1233-droid/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+9738a5a78 recidivism1233-droid/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+a478a761d recidivism1233-droid/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+c7441d702 recidivism1233-droid/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+d9962ae3a recidivism1233-droid/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+ded77b1e7 recidivism1233-droid/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+792ef00e4 acba/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+05a76dc10 burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+1f50ef692 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+1fe65401e burgmarcos/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+2ed22a104 burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+30c40b537 burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+325a64e76 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+32ff9b211 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+3a46c497f burgmarcos/Lichii: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+548d80554 burgmarcos/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+62affff8e burgmarcos/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+6340e5d54 burgmarcos/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+6826ac410 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+6f150e28e burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+7d72ae358 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+7e0d9dac0 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+8111a04e0 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+8496757c1 burgmarcos/Lichii: deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+89d39e171 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+92349fb09 burgmarcos/Lichii: deferred: experimental non-Vulkan backend is outside Orchid's Vulkan baseline
+9390571f4 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+98bf81b73 burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+a3702534e burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+a98233c26 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+aa0d2dc50 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+bc7d21f9a burgmarcos/Lichii: deferred: input or HID behavior needs a focused device/applet regression
+c48bb5dec burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+cfee67797 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+d13f532ed burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+da0d95e5e burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+daca062c5 burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+e1eddb40f burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+e40566ebf burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+e45b5ffd6 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+e6a2b660e burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+f00beb5e6 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+f7643b16a burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+f89aac00f burgmarcos/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+fa1774c47 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+fc1ce8733 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+fcabb6285 burgmarcos/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+0710330ac PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+0bf6ab078 PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+1bc2e44dd PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+22df3087c PockPock9/Lichii: deferred: input or HID behavior needs a focused device/applet regression
+35371cbab PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+3efc3c33c PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+53cc59882 PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+78b0bbeea PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+88ab003a0 PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+9a2dd7cc2 PockPock9/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+c68c03e02 PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+c7316e801 PockPock9/Lichii: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+c96b6b73e PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+e824f25e7 PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+f72342b28 PockPock9/Lichii: not for Orchid: product feature or policy change outside this correctness pass
+a459e6d47 nmnhut0208/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+a8160ad41 nmnhut0208/Lichii: deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+001e94fe7 siuming566/Lichii-Classic: covered: same read-trap behavior as c8aa9e0a8; Orchid re-arms traps on rasterizer cache state changes
+0bf40ec9f siuming566/Lichii-Classic: same backport as c6623b56c; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+10514cf93 siuming566/Lichii-Classic: same backport as 84203a8b9; not for Orchid: product feature or policy change outside this correctness pass
+10fb848cf siuming566/Lichii-Classic: covered by source 5aa64a111
+21e9409cf siuming566/Lichii-Classic: covered by source d3b90b12f
+25812206a siuming566/Lichii-Classic: covered by source 00e4e7420
+25d82cfc1 siuming566/Lichii-Classic: same backport as faafd6d70; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+2a3b846c2 siuming566/Lichii-Classic: same backport as 4c0e80cc9; not for Orchid: fork-specific branding, release, or build policy
+2b2276317 siuming566/Lichii-Classic: same backport as 02b5371fd; not for Orchid: fork-specific branding, release, or build policy
+2ef344ae9 siuming566/Lichii-Classic: same backport as b4236598a; deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+34e988944 siuming566/Lichii-Classic: same backport as 045171e86; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+37e431683 siuming566/Lichii-Classic: not applicable: Orchid does not have the fork's GuardPendingPayload operation or locking path
+3833ee263 siuming566/Lichii-Classic: same backport as b0f1f6eb2; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+3b6b3d409 siuming566/Lichii-Classic: same backport as b441f4a6b; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+3d35a0a96 siuming566/Lichii-Classic: same backport as 617b3864a; not applicable because Orchid has a different VFS cache/reference lifetime path
+43a2e725f siuming566/Lichii-Classic: covered by source 22b0d34b6
+43fae9112 siuming566/Lichii-Classic: same backport as cdbfe85c7; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+4c77a3b82 siuming566/Lichii-Classic: same backport as 26a70b257; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+4e2a77bb7 siuming566/Lichii-Classic: same backport as 4942c2448; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+4e8d53221 siuming566/Lichii-Classic: same backport as 5a410d3c8; deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+50204dcd3 siuming566/Lichii-Classic: same backport as 3a5f60254; deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+5cf4217b6 siuming566/Lichii-Classic: same backport as cf73fa176; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+61441c806 siuming566/Lichii-Classic: same backport as 13bd3413c; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+642e9b67d siuming566/Lichii-Classic: covered by source 37d0ad601
+672e48410 siuming566/Lichii-Classic: same backport as 9e41df220; deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+6b95234a1 siuming566/Lichii-Classic: same backport as e08c0b312; deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+74a92b1ce siuming566/Lichii-Classic: same backport as 249c7ae77; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+79b88fb35 siuming566/Lichii-Classic: covered by source 6ef50b193
+7c5b39863 siuming566/Lichii-Classic: same backport as 28b573fa7; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+7d0d3bdab siuming566/Lichii-Classic: covered by source b5f026145
+8473ed859 siuming566/Lichii-Classic: same backport as 71305b086; deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+8da19f964 siuming566/Lichii-Classic: same backport as a6a59481e; deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+8e6fe0c3b siuming566/Lichii-Classic: covered by source 84d7dffd9
+8ed2b7584 siuming566/Lichii-Classic: same backport as 1683d2a88; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+9371268db siuming566/Lichii-Classic: same backport as f55e60189; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+950274927 siuming566/Lichii-Classic: same backport as 0b02fec82; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+98c2b3bf9 siuming566/Lichii-Classic: covered by source 13bfe4c3d
+997122d9f siuming566/Lichii-Classic: same backport as ce537239d; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+99fd5ee72 siuming566/Lichii-Classic: same backport as 043061d97; not for Orchid: product feature or policy change outside this correctness pass
+a71c8abdd siuming566/Lichii-Classic: covered by source 87eb87c4d
+ad6040b88 siuming566/Lichii-Classic: same backport as 12753ff76; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+b00703f1a siuming566/Lichii-Classic: same backport as 2596e97ed; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+b5947d066 siuming566/Lichii-Classic: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass
+bc54244ca siuming566/Lichii-Classic: same backport as f2bd3813b; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+be27f32bd siuming566/Lichii-Classic: same backport as da098f6bc; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+bed660fbb siuming566/Lichii-Classic: same backport as db39f5bbf; not applicable: depends on fork-specific Spotlight UI or platform behavior not present in this Orchid path
+c1bd006ad siuming566/Lichii-Classic: not for Orchid: fork-specific branding, release, or build policy
+c2ade3456 siuming566/Lichii-Classic: covered by source ccc0eb175
+c300cf680 siuming566/Lichii-Classic: same backport as 77133445d; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+c303743b6 siuming566/Lichii-Classic: same backport as c2458e9ea; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+c4b459cf4 siuming566/Lichii-Classic: same backport as cd4b334d3; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+c779dd773 siuming566/Lichii-Classic: same backport as 834280b1b; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+cec5c3667 siuming566/Lichii-Classic: covered by source aecbcdd70
+d0d3af3ea siuming566/Lichii-Classic: same backport as 4c5493653; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+d36d44aa4 siuming566/Lichii-Classic: same backport as fa4e98331; not for Orchid: product feature or policy change outside this correctness pass
+d9989e7bb siuming566/Lichii-Classic: same backport as 49e4286e0; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+d9d05f989 siuming566/Lichii-Classic: same backport as 70b294b3e; deferred: Switch 2/title-specific shader, video, or memory path without a matching Orchid regression
+d9d35d4fe siuming566/Lichii-Classic: covered by source 82b0cf286
+e630cf42d siuming566/Lichii-Classic: same backport as 3a1596ae7; deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+f16b29db7 siuming566/Lichii-Classic: same backport as b9315bb72; deferred: renderer/cache behavior needs targeted regression coverage in Orchid
+f328d0797 siuming566/Lichii-Classic: same backport as d49bff104; deferred: input or HID behavior needs a focused device/applet regression
+f838bc015 siuming566/Lichii-Classic: not applicable: Orchid does not use the fork's posted PayloadWrite guard path
+f8cbb8ea2 siuming566/Lichii-Classic: covered by local Maxwell bitfield IR evaluator changes corresponding to bc85f0b28
+0693644ad Fandry96/Lichii: not for Orchid: fork-specific branding, release, or build policy
+06fcbc5f8 Fandry96/Lichii: deferred: lifecycle or concurrency change needs a focused local reproducer and race review
+071c96459 Fandry96/Lichii: deferred: not a self-contained baseline fix with a focused Orchid regression in this pass

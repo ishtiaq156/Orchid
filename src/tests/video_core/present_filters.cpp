@@ -152,7 +152,7 @@ void RunRcasPass(const Device& device, MemoryAllocator& allocator, Scheduler& sc
     device.GetLogical().UpdateDescriptorSets(writes, {});
 
     std::array<u32, 16> rcas_con{};
-    FSR::FsrRcasCon(rcas_con.data(), 0.0f);
+    ::FSR::FsrRcasCon(rcas_con.data(), 0.0f);
     const VkPushConstantRange range{
         .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT,
         .offset = 0,

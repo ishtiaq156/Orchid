@@ -1335,7 +1335,7 @@ void ManualContentProvider::RegisterApplicationNca(Loader::AppLoader& loader, Vi
     u64 title_id{};
     if (loader.GetFileType() != Loader::FileType::NCA ||
         loader.ReadProgramId(title_id) != Loader::ResultStatus::Success ||
-        IsFirmwareProgramId(title_id)) {
+        IsFirmwareProgramId(title_id) || !IsBaseApplicationTitleID(title_id)) {
         return;
     }
     const auto type = GetCRTypeFromNCAType(NCA{file}.GetType());

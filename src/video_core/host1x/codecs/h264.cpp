@@ -300,10 +300,11 @@ void H264BitWriter::WriteExpGolombCodedInt(s32 value) {
 }
 
 void H264BitWriter::WriteExpGolombCodedUInt(u32 value) {
-    const s32 size = 32 - std::countl_zero(value + 1);
-    WriteBits(1, size);
-    value -= (1U << (size - 1)) - 1;
-    WriteBits(s32(value), size - 1);
+    const u64 code = u64{value} + 1;
+    const s32 payload_bits = static_cast<s32>(std::bit_width(code)) - 1;
+    WriteBits(0, payload_bits);
+    WriteBit(true);
+    WriteBits(static_cast<s32>(code - (u64{1} << payload_bits)), payload_bits);
 }
 
 s32 H264BitWriter::GetFreeBufferBits() {

@@ -115,7 +115,6 @@ IR::U64 AtomOffset(TranslatorVisitor& v, u64 insn) {
 bool AtomOpNotApplicable(AtomSize size, AtomOp op) {
     // TODO: SAFEADD
     switch (size) {
-    case AtomSize::U32:
     case AtomSize::S32:
     case AtomSize::U64:
         return (op == AtomOp::INC || op == AtomOp::DEC);
